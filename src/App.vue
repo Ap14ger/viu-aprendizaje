@@ -5,7 +5,13 @@ import socksGreenImage from './assets/images/socks_green.jpeg'
 const product = ref('Socks')
 const image = ref(socksGreenImage)
 const inStock = true
-const details = ref(['50% cotton', '30% wool', '20% polyester'])
+const details = ref(['50% cotton', '30% wool', '20% polyester']) //array lista
+const variants = ref([{id: 2234, color:'green'},
+  {id: 2235, color: 'blue'},
+])
+
+const sizes = ref(['40','38','28'])
+
 </script>
   
 <template>
@@ -19,6 +25,14 @@ const details = ref(['50% cotton', '30% wool', '20% polyester'])
         <h1>{{ product }}</h1>
         <p v-if="inStock">In Stock</p>
         <p v-else>Out of Stock</p>
+        <div><!--listas dos opciones para mostrarlas-->
+          <ul>
+            <li v-for="detail in details">{{ detail }}</li>
+          </ul>
+          <div v-for="variant in variants" :key="variant.id">Colores {{ variant.color }}</div>
+        <!--desafio-->
+        <div v-for="size in sizes">Size {{ size }}</div>
+        </div>
       </div>
     </div>
   </div>
