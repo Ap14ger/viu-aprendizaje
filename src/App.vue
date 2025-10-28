@@ -4,6 +4,8 @@ import socksGreenImage from './assets/images/socks_green.jpeg'
 
 const product = ref('Socks')
 const image = ref(socksGreenImage)
+const inventory= ref(200) //cuando hay producto en stock
+const onSale =true
 
 </script>
   
@@ -13,6 +15,16 @@ const image = ref(socksGreenImage)
     <div class="product-container">
       <div class="product-image">    
         <img v-bind:src="image">
+        <div><!--condicionales si hay o no en stock o hay poco-->
+        <p v-if="inventory > 10">In Stock</p>
+        <p v-else-if="inventory<=10 && inventory > 0">Almos sold out</p>
+        <p v-else>Out of Stock</p>
+        </div>
+        <div><!--En oferta condicional -->
+
+          <p v-if="onSale && inventory >200">En oferta</p>
+          <p v-else>No hay ofertas</p>
+        </div>
       </div>
       <div class="product-info">
         <h1>{{ product }}</h1>
