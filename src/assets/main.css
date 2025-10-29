@@ -180,3 +180,12 @@ ul {
     width: 90%;
   }
 }
+.colores{
+ text-align: center;
+  margin: 5px;
+  padding: 5px;
+  display: flex;
+  margin-left: 150px;
+  margin-right: 150px;
+
+}
