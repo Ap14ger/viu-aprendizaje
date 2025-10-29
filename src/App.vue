@@ -6,7 +6,8 @@ const product = ref('Socks')
 const image = ref(socksGreenImage)
 const inStock = true
 const details = ref(['50% cotton', '30% wool', '20% polyester']) //array lista
-const variants = ref([{id: 2234, color:'green'},
+const variants = ref(
+  [{id: 2234, color:'green'},
   {id: 2235, color: 'blue'},
 ])
 
