@@ -37,13 +37,19 @@ const updateImage = (variantImage) => image.value = variantImage
         <ul>
           <li v-for="detail in details">{{ detail }}</li>
         </ul>
+        <!-- agregamos una clase llamada color-circle y con style convertimos nuestro scipt de la parte superior en dos circulos de diferentes colores -->
+       <!-- tambien mediante style hacemos enlace de stylo y desabilitamos el boton cuando este en false tambien con enlaces -->
         <div v-for="variant in variants" 
           :key="variant.id"
           @mouseover="updateImage(variant.image)"
+          class="color-circle"
+          :style="{ backgroundColor: variant.color }"
         >
-          {{ variant.color }}
+         
         </div>
-        <button class="button" v-on:click="addToCart">Add to cart</button>
+        <!-- enlace de clase desabilita el boton-->
+        <button class="button" :class="{ disabledButton: !inStock }"
+        :disabled="!inStock"  @click="addToCart">Add to cart</button>
       </div>
     </div>
   </div>
